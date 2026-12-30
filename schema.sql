@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS demo_transactions (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  payer_name VARCHAR(100) NOT NULL,
+  email VARCHAR(190) NOT NULL,
+  amount INT UNSIGNED NOT NULL,
+  reference VARCHAR(40) NOT NULL,
+  status VARCHAR(20) NOT NULL DEFAULT 'TEST_ONLY',
+  created_at DATETIME NOT NULL,
+  UNIQUE KEY uniq_reference (reference)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
